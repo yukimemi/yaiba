@@ -67,7 +67,7 @@ reqwest             = { version = "0.13.5", default-features = false, features =
 # `claude mcp add` launches — and `schemars` derives each tool's input
 # schema from its request struct, so the schema cannot drift from the
 # arguments the tool actually reads.
-rmcp                = { version = "3.3.0", features = ["server", "macros", "transport-io", "schemars"] }
+rmcp                = { version = "3.12.1", features = ["server", "macros", "transport-io", "schemars"] }
 rusqlite            = { version = "0.43.0", features = ["bundled", "chrono"] }
 rust-embed          = "8.14.0"
 # Reads the machine's own CA roots, which yaiba-sync hands to iroh so a
@@ -92,11 +92,12 @@ tracing             = "0.1.44"
 tracing-subscriber  = { version = "0.3.23", features = ["env-filter"] }
 uuid                = { version = "1.29.3", features = ["v4", "v7", "serde"] }
 # The Windows browser launcher, and nothing else — see `browser.rs` for
-# why `cmd /C start` had to go. Already in the tree half a dozen times
-# over at this exact version, so the features are the only cost.
-windows-sys         = { version = "0.61.2", features = [
+# why `cmd /C start` had to go. ShellExecuteExW's SHELLEXECUTEINFOW
+# contains an HKEY field, so Windows bindings require Registry as well.
+windows-sys         = { version = "0.101.0", features = [
     "Win32_Foundation",
     "Win32_System_Com",
+    "Win32_System_Registry",
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
 ] }

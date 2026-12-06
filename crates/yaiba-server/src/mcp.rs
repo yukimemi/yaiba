@@ -35,7 +35,7 @@ use chrono::NaiveDate;
 use rmcp::{
     ServerHandler, ServiceExt,
     handler::server::{router::tool::ToolRouter, wrapper::Parameters},
-    model::{Implementation, ServerCapabilities, ServerInfo},
+    model::{Implementation, ServerCapabilities, ServerConfig},
     schemars, tool, tool_handler, tool_router,
     transport::stdio,
 };
@@ -731,7 +731,7 @@ impl Yaiba {
 /// costs a refused call each.
 #[tool_handler(router = self.tool_router)]
 impl ServerHandler for Yaiba {
-    fn get_info(&self) -> ServerInfo {
+    fn get_info(&self) -> ServerConfig {
         // Built by mutation rather than a struct literal: `Implementation`
         // is `#[non_exhaustive]`, so `..` update syntax on it does not
         // compile outside the SDK.
@@ -739,7 +739,7 @@ impl ServerHandler for Yaiba {
         me.name = "yaiba".to_string();
         me.version = env!("CARGO_PKG_VERSION").to_string();
 
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             // Names this "yaiba" rather than "rmcp". `from_build_env()`
             // is the documented way to fill this in and is wrong on its
             // own here: it reads the `CARGO_PKG_*` of the crate it is
